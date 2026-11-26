@@ -37,3 +37,6 @@ scripts/publish_website.py
 /THREE_CHECKS.md
 .mirror-init.gradle
 build-out.log
+
+# Build artifact uploaded to the GitHub release.
+/AnsIt-1.0-id.apk
