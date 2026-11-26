@@ -9,14 +9,14 @@ record AnswerPromptConfig(String text) {
     static final AnswerPromptConfig DEFAULT = new AnswerPromptConfig("");
 
     AnswerPromptConfig {
-        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("提示词最多 1000 个字符");
+        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("Prompt maksimal 1000 karakter");
         text = text.trim();
     }
 
     static AnswerPromptConfig read(File file) throws Exception {
         if (!file.isFile()) return DEFAULT;
         Object text = PrivateSettings.read(file, 8192).get("text");
-        if (!(text instanceof String value)) throw new IllegalArgumentException("提示词必须是文本");
+        if (!(text instanceof String value)) throw new IllegalArgumentException("Prompt harus berupa teks");
         return new AnswerPromptConfig(value);
     }
 

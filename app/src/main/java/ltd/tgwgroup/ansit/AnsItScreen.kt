@@ -142,11 +142,11 @@ internal fun AnsItContent(
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text("AnsIt", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                        Text("屏幕里的问题，随时解答", style = MaterialTheme.typography.bodyMedium,
+                        Text("Soal di layar, jawaban siap kapan saja", style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     IconButton(onClick = { showAbout = true }, modifier = Modifier.testTag("open_about")) {
-                        Icon(Icons.Default.Info, "关于 AnsIt")
+                        Icon(Icons.Default.Info, "Tentang AnsIt")
                     }
                 }
 
@@ -156,14 +156,14 @@ internal fun AnsItContent(
                     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainer) {
                         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(if (state.root != RootAccess.GRANTED) "完成首次设置" else "SystemUI 模块尚未就绪",
+                                Text(if (state.root != RootAccess.GRANTED) "Selesaikan penyiapan awal" else "Modul SystemUI belum siap",
                                     style = MaterialTheme.typography.titleSmall)
                                 Spacer(Modifier.height(4.dp))
-                                Text(if (state.snapshot?.hook == RootServiceStarter.Hook.LOADED) "模块版本有变化，请重启系统界面。"
-                                    else "授权 Root，并在 LSPosed 中启用系统界面作用域。",
+                                Text(if (state.snapshot?.hook == RootServiceStarter.Hook.LOADED) "Versi modul berubah, mulai ulang SystemUI."
+                                    else "Beri izin Root, lalu aktifkan cakupan SystemUI di LSPosed.",
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            TextButton(onClick = onShowGuide) { Text("去设置") }
+                            TextButton(onClick = onShowGuide) { Text("Buka pengaturan") }
                         }
                     }
                 }
@@ -174,19 +174,19 @@ internal fun AnsItContent(
                 AnswerPromptCard(state, onPromptEdit, onPromptSave)
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("长按状态栏，连续答题", style = MaterialTheme.typography.titleMedium)
-                    Text("按住状态栏电池附近达到已保存阈值（" + state.triggerHoldMillis +
-                        " ms），感到轻振后松手即进入连续答题。单击电池：下一题（" +
-                        (if (state.triggerSavedSwap) "保留上下文" else "不保留上下文") + "）；双击电池：下一题（" +
-                        (if (state.triggerSavedSwap) "不保留上下文" else "保留上下文") + "）；再次长按退出。无法识别电池布局时，请长按状态栏右侧。",
+                    Text("Tahan status bar untuk menjawab berturut-turut", style = MaterialTheme.typography.titleMedium)
+                    Text("Tahan di sekitar baterai pada status bar sampai ambang tersimpan (" + state.triggerHoldMillis +
+                        " ms); setelah terasa getaran, lepaskan untuk masuk mode menjawab berturut-turut. Ketuk baterai: soal berikutnya (" +
+                        (if (state.triggerSavedSwap) "konteks dipertahankan" else "tanpa konteks") + "); ketuk dua kali baterai: soal berikutnya (" +
+                        (if (state.triggerSavedSwap) "tanpa konteks" else "konteks dipertahankan") + "); tahan lagi untuk keluar. Jika tata letak baterai tidak dikenali, tahan sisi kanan status bar.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("上下文满后会提示“上下文已满”，单击可清除上下文继续，长按退出。关闭应用后，已启动的服务仍会运行；重启手机后需重新开始。",
+                    Text("Saat konteks penuh akan muncul \"Konteks sudah penuh\"; ketuk untuk menghapus konteks dan lanjut, tahan untuk keluar. Setelah aplikasi ditutup, layanan yang sudah berjalan tetap aktif; setelah ponsel dimulai ulang, mulai lagi.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = onShowGuide) { Text("使用引导") }
-                    TextButton(onClick = { showAbout = true }) { Text("关于 AnsIt · " + BuildConfig.VERSION_NAME) }
+                    TextButton(onClick = onShowGuide) { Text("Panduan penggunaan") }
+                    TextButton(onClick = { showAbout = true }) { Text("Tentang AnsIt · " + BuildConfig.VERSION_NAME) }
                 }
             }
         }
@@ -200,10 +200,10 @@ internal fun AnsItContent(
     if (confirmRestart) {
         AlertDialog(
             onDismissRequest = { confirmRestart = false },
-            title = { Text("重启系统界面？") },
-            text = { Text("状态栏和导航栏会短暂消失，系统会重新启动 SystemUI。请先在 LSPosed 启用 AnsIt，并仅勾选“系统界面（com.android.systemui）”。") },
-            confirmButton = { TextButton(onClick = { confirmRestart = false; onRestart() }) { Text("重启") } },
-            dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("取消") } },
+            title = { Text("Mulai ulang SystemUI?") },
+            text = { Text("Status bar dan navigation bar akan hilang sebentar, lalu sistem memulai ulang SystemUI. Aktifkan AnsIt di LSPosed terlebih dahulu dan centang hanya \"Antarmuka Sistem (com.android.systemui)\".") },
+            confirmButton = { TextButton(onClick = { confirmRestart = false; onRestart() }) { Text("Mulai ulang") } },
+            dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("Batal") } },
         )
     }
 }
@@ -215,28 +215,28 @@ private fun AnswerPromptCard(state: MainState, onEdit: (String) -> Unit, onSave:
     val tooLong = state.promptText.length > limit
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("答题提示词", style = MaterialTheme.typography.titleLarge)
-            Text("补充答题语言、格式或解析详略。留空使用默认提示词。",
+            Text("Prompt menjawab", style = MaterialTheme.typography.titleLarge)
+            Text("Tambahkan bahasa jawaban, format, atau tingkat kedetail penjelasan. Kosongkan untuk memakai prompt bawaan.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(state.promptText, onEdit, enabled = enabled, minLines = 3, maxLines = 6,
-                label = { Text("自定义要求") },
-                placeholder = { Text("例如：英语题用英文作答，计算题只补一行关键算式。") },
+                label = { Text("Permintaan khusus") },
+                placeholder = { Text("Contoh: jawab soal bahasa Inggris dalam bahasa Inggris; untuk soal hitung cukup tambahkan satu baris rumus kunci.") },
                 supportingText = { Text("${state.promptText.length} / $limit") },
                 isError = tooLong, modifier = Modifier.fillMaxWidth().testTag("answer_prompt"))
             if (state.promptReadFailed) {
-                Text("提示词读取失败，请重新保存。", style = MaterialTheme.typography.bodySmall,
+                Text("Gagal membaca prompt, simpan ulang.", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically) {
                 if (state.promptText.isNotEmpty()) {
                     TextButton(onClick = { onEdit("") }, enabled = enabled,
-                        modifier = Modifier.testTag("clear_answer_prompt")) { Text("清空") }
+                        modifier = Modifier.testTag("clear_answer_prompt")) { Text("Kosongkan") }
                     Spacer(Modifier.width(8.dp))
                 }
                 FilledTonalButton(onClick = onSave, enabled = enabled && state.promptDirty && !tooLong,
                     modifier = Modifier.testTag("save_answer_prompt")) {
-                    Text(if (state.promptSaving) "正在保存" else "保存提示词")
+                    Text(if (state.promptSaving) "Menyimpan" else "Simpan prompt")
                 }
             }
         }
@@ -251,11 +251,11 @@ private fun TriggerSettingsCard(state: MainState, onEdit: (String) -> Unit, onSa
     val enabled = !state.triggerLoading && !state.triggerSaving
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("触发设置", style = MaterialTheme.typography.titleLarge)
-            Text("调整长按电池多久后进入连续答题。仅在服务运行且确认就绪时响应；停止后不接管长按。",
+            Text("Pengaturan pemicu", style = MaterialTheme.typography.titleLarge)
+            Text("Atur berapa lama menahan baterai sebelum masuk mode menjawab berturut-turut. Hanya merespons saat layanan berjalan dan siap; setelah berhenti, tahan lama tidak diambil alih.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(state.triggerText, onEdit, enabled = enabled, singleLine = true,
-                label = { Text("触发阈值（毫秒）") }, supportingText = { Text("200–3000 ms，默认 650 ms") },
+                label = { Text("Ambang pemicu (milidetik)") }, supportingText = { Text("200–3000 ms, bawaan 650 ms") },
                 isError = !valid, modifier = Modifier.fillMaxWidth().testTag("trigger_millis"),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done))
             Slider(value = (millis ?: TriggerConfig.DEFAULT_MS).coerceIn(TriggerConfig.MIN_MS, TriggerConfig.MAX_MS).toFloat(),
@@ -264,26 +264,26 @@ private fun TriggerSettingsCard(state: MainState, onEdit: (String) -> Unit, onSa
                 modifier = Modifier.testTag("trigger_slider"))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("交换单击/双击", style = MaterialTheme.typography.bodyLarge)
-                    Text(if (state.triggerSwap) "单击保留上下文，双击清除上下文" else "单击清除上下文，双击保留上下文",
+                    Text("Tukar ketuk/ketuk dua kali", style = MaterialTheme.typography.bodyLarge)
+                    Text(if (state.triggerSwap) "Ketuk: pertahankan konteks, ketuk dua kali: hapus konteks" else "Ketuk: hapus konteks, ketuk dua kali: pertahankan konteks",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = state.triggerSwap, onCheckedChange = onSwap, enabled = enabled,
                     modifier = Modifier.testTag("swap_taps"))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (state.triggerDirty) "有未保存的更改" else "长按进入，再次长按退出",
+                Text(if (state.triggerDirty) "Ada perubahan belum disimpan" else "Tahan untuk masuk, tahan lagi untuk keluar",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f))
                 TextButton(onClick = { onEdit(TriggerConfig.DEFAULT_MS.toString()) }, enabled = enabled,
-                    modifier = Modifier.testTag("reset_trigger")) { Text("恢复默认") }
+                    modifier = Modifier.testTag("reset_trigger")) { Text("Kembalikan bawaan") }
             }
             FilledTonalButton(onClick = onSave, enabled = enabled && valid,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("save_trigger")) {
                 if (state.triggerSaving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(if (state.triggerSaving) "正在保存…" else "保存触发设置")
+                Text(if (state.triggerSaving) "Menyimpan…" else "Simpan pengaturan pemicu")
             }
             state.triggerNote?.let { Text(it, style = MaterialTheme.typography.bodySmall,
                 color = if (state.triggerError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) }
@@ -302,33 +302,33 @@ private fun ServiceCard(state: MainState, onToggle: () -> Unit, onCheck: () -> U
         Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("识屏服务", style = MaterialTheme.typography.labelLarge)
+                    Text("Layanan jawaban", style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
                     Text(when (state.service) {
-                        RootServiceStarter.State.RUNNING -> "运行中"
-                        RootServiceStarter.State.STOPPED -> "已停止"
-                        RootServiceStarter.State.UNKNOWN -> if (state.root == RootAccess.UNAVAILABLE) "状态暂时不可用" else "准备好再开始"
+                        RootServiceStarter.State.RUNNING -> "Berjalan"
+                        RootServiceStarter.State.STOPPED -> "Berhenti"
+                        RootServiceStarter.State.UNKNOWN -> if (state.root == RootAccess.UNAVAILABLE) "Status sementara tidak tersedia" else "Siap untuk dimulai"
                     }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                 }
                 IconButton(onClick = onCheck, enabled = !state.busy, modifier = Modifier.testTag("service_refresh")) {
                     if (state.operation == Operation.CHECK || state.operation == Operation.UPDATE)
                         CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = content)
-                    else Icon(Icons.Default.Refresh, "重新检查服务与模块")
+                    else Icon(Icons.Default.Refresh, "Periksa ulang layanan dan modul")
                 }
             }
             Text(when (state.operation) {
-                Operation.UPDATE -> "正在将运行中的 Root 服务更新到当前版本…"
-                Operation.RESTART -> "正在等待系统界面重新加载模块…"
-                Operation.START -> "正在从当前安装包启动服务…"
-                Operation.STOP -> "正在取消任务并停止服务…"
-                Operation.ADJUST -> "正在收起当前答案，进入调整模式…"
-                else -> if (running) "长按状态栏电池区域进入连续答题；单击/双击电池可继续。"
-                    else "保存模型配置后，开启服务即可使用。"
+                Operation.UPDATE -> "Memperbarui layanan Root yang berjalan ke versi saat ini…"
+                Operation.RESTART -> "Menunggu SystemUI memuat ulang modul…"
+                Operation.START -> "Memulai layanan dari paket terpasang saat ini…"
+                Operation.STOP -> "Membatalkan tugas dan menghentikan layanan…"
+                Operation.ADJUST -> "Menyembunyikan jawaban saat ini dan masuk mode penyesuaian…"
+                else -> if (running) "Tahan area baterai di status bar untuk masuk mode menjawab berturut-turut; ketuk/ketuk dua kali baterai untuk lanjut."
+                    else "Simpan konfigurasi model, lalu aktifkan layanan untuk mulai."
             }, style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                StatusPill(if (state.root == RootAccess.GRANTED) "Root 已授权" else "Root 待检查", content)
-                StatusPill(if (state.hookCurrent) "模块已生效" else "模块待就绪", content)
+                StatusPill(if (state.root == RootAccess.GRANTED) "Root sudah diizinkan" else "Root belum diperiksa", content)
+                StatusPill(if (state.hookCurrent) "Modul aktif" else "Modul belum siap", content)
             }
             Button(onClick = onToggle, enabled = !state.busy && (running || (!state.saving && !state.searchSaving)),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("service_control")) {
@@ -336,13 +336,13 @@ private fun ServiceCard(state: MainState, onToggle: () -> Unit, onCheck: () -> U
                 else Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(when (state.operation) {
-                    Operation.START -> "正在启动…"
-                    Operation.STOP -> "正在停止…"
-                    Operation.UPDATE -> "更新服务中…"
+                    Operation.START -> "Memulai…"
+                    Operation.STOP -> "Menghentikan…"
+                    Operation.UPDATE -> "Memperbarui layanan…"
                     else -> when (state.service) {
-                        RootServiceStarter.State.RUNNING -> "停止"
-                        RootServiceStarter.State.STOPPED -> "开始"
-                        RootServiceStarter.State.UNKNOWN -> "授权并检查"
+                        RootServiceStarter.State.RUNNING -> "Hentikan"
+                        RootServiceStarter.State.STOPPED -> "Mulai"
+                        RootServiceStarter.State.UNKNOWN -> "Izinkan dan periksa"
                     }
                 })
             }
@@ -351,11 +351,11 @@ private fun ServiceCard(state: MainState, onToggle: () -> Unit, onCheck: () -> U
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("adjustment_mode")) {
                 Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("调整模式")
+                Text("Mode penyesuaian")
             }
-            Text(if (state.checkedAt == null) "首次使用需完成 Root 和 LSPosed 设置"
-                else "上次核对 " + android.text.format.DateFormat.format("HH:mm:ss", state.checkedAt) +
-                    if (running && state.serviceCurrent) " · 服务为当前版本" else " · 可点右上角刷新",
+            Text(if (state.checkedAt == null) "Penggunaan pertama perlu menyelesaikan penyiapan Root dan LSPosed"
+                else "Terakhir diperiksa " + android.text.format.DateFormat.format("HH:mm:ss", state.checkedAt) +
+                    if (running && state.serviceCurrent) " · layanan versi saat ini" else " · ketuk kanan atas untuk menyegarkan",
                 style = MaterialTheme.typography.labelSmall, color = content.copy(alpha = .7f))
         }
     }
@@ -378,35 +378,35 @@ private fun ConfigurationCard(state: MainState, onEdit: (ApiForm) -> Unit, onSav
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("模型配置", style = MaterialTheme.typography.titleLarge)
-                Text("使用支持图片输入的 OpenAI 兼容接口。连续答题时，双击可保留上一轮上下文。",
+                Text("Konfigurasi model", style = MaterialTheme.typography.titleLarge)
+                Text("Gunakan API kompatibel OpenAI yang mendukung input gambar. Saat menjawab berturut-turut, ketuk dua kali untuk mempertahankan konteks putaran sebelumnya.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedTextField(form.address, { onEdit(form.copy(address = it)) }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("接口地址") }, placeholder = { Text("https://api.example.com/v1") }, singleLine = true,
-                enabled = enabled, supportingText = { Text("支持基础地址或完整 /chat/completions 地址") },
+                label = { Text("Alamat API") }, placeholder = { Text("https://api.example.com/v1") }, singleLine = true,
+                enabled = enabled, supportingText = { Text("Mendukung alamat dasar atau alamat /chat/completions lengkap") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next))
             OutlinedTextField(form.key, { onEdit(form.copy(key = it)) }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("API Key") }, singleLine = true, enabled = enabled,
                 visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                trailingIcon = { TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "隐藏" else "显示") } },
+                trailingIcon = { TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "Sembunyikan" else "Tampilkan") } },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next))
             OutlinedTextField(form.model, { onEdit(form.copy(model = it)) }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("模型名称") }, placeholder = { Text("填写支持视觉输入的模型 ID") }, singleLine = true, enabled = enabled,
+                label = { Text("Nama model") }, placeholder = { Text("Isi ID model yang mendukung input visual") }, singleLine = true, enabled = enabled,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { focus.clearFocus(); keyboard?.hide() }))
-            if (state.dirty) Text("有未保存的更改", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text("检测会发送一张本地测试图片；启用搜索时也会核对工具调用。", style = MaterialTheme.typography.bodySmall,
+            if (state.dirty) Text("Ada perubahan belum disimpan", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text("Pengujian mengirim satu gambar uji lokal; jika pencarian aktif, pemanggilan alat juga akan diperiksa.", style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             FilledTonalButton(onClick = onSave, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("model_save_check")) {
                 if (state.saving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(if (state.saving) "正在检测…" else "检测并保存")
+                Text(if (state.saving) "Menguji…" else "Uji dan simpan")
             }
             state.modelCheck?.let { Text(it, style = MaterialTheme.typography.bodySmall,
                 color = if (state.modelCheckPassed == false) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) }
-            if (state.saving) TextButton(onClick = onCancel, modifier = Modifier.testTag("cancel_model_check")) { Text("取消检测") }
+            if (state.saving) TextButton(onClick = onCancel, modifier = Modifier.testTag("cancel_model_check")) { Text("Batal uji") }
         }
     }
 }
@@ -418,34 +418,34 @@ private fun SearchConfigurationCard(state: MainState, onEdit: (SearchForm) -> Un
     var showKey by remember { mutableStateOf(false) }
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("DeepSeek 网页搜索", style = MaterialTheme.typography.titleLarge)
-            Text("让主模型在需要时搜索公开网页。启用后，主模型须同时支持图片输入与工具调用。",
+            Text("Pencarian web DeepSeek", style = MaterialTheme.typography.titleLarge)
+            Text("Memungkinkan model utama mencari di web publik saat diperlukan. Jika diaktifkan, model utama harus mendukung input gambar sekaligus pemanggilan alat.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("允许 AI 按需搜索", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text("Izinkan AI mencari sesuai kebutuhan", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(checked = form.enabled, onCheckedChange = { onEdit(form.copy(enabled = it)) }, enabled = enabled,
                     modifier = Modifier.testTag("search_enabled"))
             }
             OutlinedTextField(form.key, { onEdit(form.copy(key = it)) }, modifier = Modifier.fillMaxWidth().testTag("search_key"),
                 label = { Text("DeepSeek API Key") }, singleLine = true, enabled = enabled,
                 visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                trailingIcon = { TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "隐藏" else "显示") } },
-                supportingText = { Text("使用 DeepSeek 平台 Key；关闭搜索会保留 Key。") },
+                trailingIcon = { TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "Sembunyikan" else "Tampilkan") } },
+                supportingText = { Text("Gunakan Key platform DeepSeek; menonaktifkan pencarian tetap menyimpan Key.") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done))
-            if (state.searchDirty) Text("有未保存的更改", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text("启用时会执行测试搜索；检测成功后保存。检测请求按接口计费规则处理。",
+            if (state.searchDirty) Text("Ada perubahan belum disimpan", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text("Saat diaktifkan, pencarian uji akan dijalankan; konfigurasi disimpan setelah pengujian berhasil. Permintaan uji mengikuti aturan biaya API.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FilledTonalButton(onClick = onSave, enabled = enabled,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("search_save_check")) {
                 if (state.searchSaving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(if (state.searchSaving) { if (form.enabled) "正在检测…" else "正在保存…" }
-                    else if (form.enabled) "检测并保存" else "保存关闭状态")
+                Text(if (state.searchSaving) { if (form.enabled) "Menguji…" else "Menyimpan…" }
+                    else if (form.enabled) "Uji dan simpan" else "Simpan status nonaktif")
             }
             state.searchCheck?.let { Text(it, style = MaterialTheme.typography.bodySmall,
                 color = if (state.searchCheckPassed == false) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) }
-            if (state.searchSaving) TextButton(onClick = onCancel, modifier = Modifier.testTag("cancel_search_check")) { Text("取消检测") }
+            if (state.searchSaving) TextButton(onClick = onCancel, modifier = Modifier.testTag("cancel_search_check")) { Text("Batal uji") }
         }
     }
 }
@@ -456,36 +456,36 @@ private fun SetupGuide(state: MainState, onCheck: () -> Unit, onRestart: () -> U
         verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("让 AnsIt 准备就绪", style = MaterialTheme.typography.headlineSmall)
-                Text("首次安装与升级后，可在这里检查。", style = MaterialTheme.typography.bodyMedium,
+                Text("Siapkan AnsIt", style = MaterialTheme.typography.headlineSmall)
+                Text("Setelah pemasangan pertama dan pembaruan, periksa di sini.", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "关闭使用引导") }
+            IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "Tutup panduan penggunaan") }
         }
-        SetupStep("1", "允许 Root 权限", if (state.root == RootAccess.GRANTED) "Root 权限已确认。"
-            else "点击下方按钮，在 Root 管理器弹窗中允许 AnsIt；若曾拒绝，请先在管理器中改为允许。", state.root == RootAccess.GRANTED) {
+        SetupStep("1", "Izinkan akses Root", if (state.root == RootAccess.GRANTED) "Izin Root sudah terkonfirmasi."
+            else "Ketuk tombol di bawah, lalu izinkan AnsIt pada dialog pengelola Root; jika pernah ditolak, ubah menjadi izinkan di pengelola terlebih dahulu.", state.root == RootAccess.GRANTED) {
             FilledTonalButton(onClick = onCheck, enabled = !state.busy) {
-                Text(if (state.operation == Operation.CHECK) "等待授权与自检…" else if (state.root == RootAccess.GRANTED) "重新自检" else "授权并自检")
+                Text(if (state.operation == Operation.CHECK) "Menunggu izin dan pemeriksaan…" else if (state.root == RootAccess.GRANTED) "Periksa ulang" else "Izinkan dan periksa")
             }
         }
         HorizontalDivider()
-        SetupStep("2", "激活 LSPosed 模块", "打开 LSPosed → 模块 → AnsIt，启用模块。作用域仅勾选“系统界面（com.android.systemui）”，然后返回这里。", state.hookCurrent) {
+        SetupStep("2", "Aktifkan modul LSPosed", "Buka LSPosed → Modul → AnsIt, aktifkan modul. Centang cakupan hanya \"Antarmuka Sistem (com.android.systemui)\", lalu kembali ke sini.", state.hookCurrent) {
             Text(when {
-                state.hookCurrent -> "已确认：SystemUI 正在加载本版模块"
-                state.snapshot?.hook == RootServiceStarter.Hook.LOADED -> "检测到旧版模块，需重启系统界面"
-                state.snapshot?.hook == RootServiceStarter.Hook.ABSENT -> "尚未检测到本版模块，请核对作用域并重启系统界面"
-                else -> "模块状态待检查；仅开启模块开关还不够"
+                state.hookCurrent -> "Terkonfirmasi: SystemUI memuat modul versi ini"
+                state.snapshot?.hook == RootServiceStarter.Hook.LOADED -> "Terdeteksi modul versi lama, SystemUI perlu dimulai ulang"
+                state.snapshot?.hook == RootServiceStarter.Hook.ABSENT -> "Modul versi ini belum terdeteksi; periksa cakupan lalu mulai ulang SystemUI"
+                else -> "Status modul belum diperiksa; hanya menyalakan sakelar modul tidak cukup"
             }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         }
         HorizontalDivider()
-        SetupStep("3", "重启系统界面使模块生效", "首次激活或模块升级后需要重启 SystemUI。状态栏和导航栏会短暂消失，系统随后会恢复。", state.hookCurrent) {
+        SetupStep("3", "Mulai ulang SystemUI agar modul aktif", "Aktivasi pertama atau pembaruan modul memerlukan mulai ulang SystemUI. Status bar dan navigation bar akan hilang sebentar, lalu sistem memulihkannya.", state.hookCurrent) {
             FilledTonalButton(onClick = onRestart, enabled = state.root == RootAccess.GRANTED && !state.busy) {
-                Text(if (state.operation == Operation.RESTART) "正在重启与核对…" else "重启 SystemUI")
+                Text(if (state.operation == Operation.RESTART) "Memulai ulang dan memeriksa…" else "Mulai ulang SystemUI")
             }
         }
-        Text("完成后，填写并保存模型配置，再点击“开始”。",
+        Text("Setelah selesai, isi dan simpan konfigurasi model, lalu ketuk \"Mulai\".",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text(if (state.hookCurrent) "完成，去配置模型" else "知道了") }
+        Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text(if (state.hookCurrent) "Selesai, atur model" else "Mengerti") }
     }
 }
 
@@ -495,7 +495,7 @@ private fun SetupStep(number: String, title: String, detail: String, done: Boole
         Surface(shape = CircleShape, color = if (done) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer,
             modifier = Modifier.size(32.dp)) {
             Box(contentAlignment = Alignment.Center) {
-                if (done) Icon(Icons.Default.Check, contentDescription = "已完成", modifier = Modifier.size(18.dp))
+                if (done) Icon(Icons.Default.Check, contentDescription = "Selesai", modifier = Modifier.size(18.dp))
                 else Text(number, style = MaterialTheme.typography.labelLarge)
             }
         }

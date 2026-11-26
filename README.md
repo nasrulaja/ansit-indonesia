@@ -4,154 +4,156 @@
 
 <h1 align="center">AnsIt</h1>
 
-<p align="center"><strong>更安全的Android AI答题助手</strong></p>
+<p align="center"><strong>Asisten menjawab soal berbasis AI untuk Android yang lebih aman</strong></p>
 
 <p align="center">
   <a href="https://ko-fi.com/J1F02AL174"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi"></a>
 </p>
 
 <p align="center">
-  <a href="https://ansit.tgwgroup.ltd">官方网站</a> ·
-  <a href="https://ansit.tgwgroup.ltd/#download">下载安装</a> ·
-  <a href="#快速开始">使用教程</a> ·
+  <a href="https://ansit.tgwgroup.ltd">Situs resmi</a> ·
+  <a href="https://ansit.tgwgroup.ltd/#download">Unduh &amp; pasang</a> ·
+  <a href="#mulai-cepat">Panduan penggunaan</a> ·
   <a href="https://github.com/AntiOblivionis/AnsIt">GitHub</a> ·
-  <a href="#支持项目">支持项目</a>
+  <a href="#dukung-proyek">Dukung proyek</a>
 </p>
 
-<p align="center">Android 12+ · Root + LSPosed · MIT License</p>
+<p align="center">Android 12+ · Root + LSPosed · Lisensi MIT</p>
 
-**长按状态栏，让 AI 看懂题目，直接在屏幕上给出解答。**
+**Tahan status bar, biarkan AI memahami soal, dan tampilkan jawabannya langsung di layar.**
 
-AnsIt 把反检测放在设计的中心：从触发、识屏到答案显示，尽量减少目标应用可以感知的额外信号，让普通屏幕捕获保留完整底图。
+AnsIt menempatkan anti-deteksi sebagai inti desain: dari pemicu, pemindaian layar, hingga penampilan jawaban, sinyal tambahan yang bisa dikenali aplikasi lain ditekan seminimal mungkin, sehingga tangkapan layar biasa tetap mendapat gambar dasar utuh.
 
-**1.0** 新增了 URI 快捷触发和自定义答题提示词。多题时优先紧凑列出答案，测试的 HyperOS 4 设备上切题可保留原页面的滚动位置。[更新日志与签名 APK](https://github.com/AntiOblivionis/AnsIt/releases/tag/1.0)
+**1.0** menambahkan pemicu cepat lewat URI dan prompt menjawab khusus. Untuk banyak soal, jawaban didahulukan dalam daftar ringkas; pada perangkat HyperOS 4 yang diuji, posisi gulir halaman asli tetap terjaga saat pindah soal. [Catatan rilis dan APK bertanda tangan](https://github.com/AntiOblivionis/AnsIt/releases/tag/1.0)
 
-## 反检测，贯穿一次答题
+## Anti-deteksi di sepanjang proses menjawab
 
-- **触发留在系统界面。** 仅在 SystemUI 中识别长按，目标应用内不注入 AnsIt 的手势处理代码，也不新增全屏触摸窗口。
-- **识屏避开系统截图界面。** 通过 Root 捕获当前画面，日常使用不弹出截图工具，也不把截图写入相册。
-- **答案独立显示，捕获保留底图。** 答案图层排除标准屏幕捕获，避免将答案一起录入，也避免用纯色块遮盖原画面。在已验证环境中，答案显示与收起时，普通捕获保留的底图一致。
+- **Pemicu tetap di antarmuka sistem.** Tahan lama hanya dikenali di SystemUI; tidak ada kode penanganan gestur AnsIt yang disuntikkan ke aplikasi target, dan tidak ada jendela sentuh layar penuh baru.
+- **Pemindaian layar menghindari antarmuka tangkapan sistem.** Gambar diambil lewat Root, sehingga alat tangkapan layar tidak muncul dan hasilnya tidak ditulis ke galeri.
+- **Jawaban tampil terpisah, gambar dasar tetap utuh.** Lapisan jawaban dikecualikan dari tangkapan layar standar, sehingga jawaban tidak ikut terekam dan tidak ada blok warna yang menutupi gambar asli. Pada lingkungan yang telah diverifikasi, gambar dasar yang tertangkap biasa tetap sama saat jawaban ditampilkan maupun disembunyikan.
 
-已有测试覆盖真实长按、截图与录屏事件观察、普通权限捕获和底图像素比对。[查看专项验证与适用范围 →](https://ansit.tgwgroup.ltd/evidence/)
+Pengujian yang ada mencakup tahan lama nyata, pengamatan peristiwa tangkapan layar dan rekaman layar, tangkapan dengan izin biasa, serta pembandingan piksel gambar dasar. [Lihat verifikasi khusus dan cakupan berlakunya →](https://ansit.tgwgroup.ltd/evidence/)
 
-具体表现取决于系统、ROM 与应用的检测方式，请结合专项验证范围和设备实测使用。
+Hasil nyata bergantung pada sistem, ROM, dan cara aplikasi mendeteksi; gunakan sesuai cakupan verifikasi dan pengujian pada perangkat kamu sendiri.
 
-## 让答题更顺手
+## Menjawab jadi lebih praktis
 
-- **轻振提示，松手开始。** 长按达到判定时间后轻振提醒，松手进入连续答题；单击下一题（默认不保留上下文），双击下一题（默认保留上下文）；再次长按退出。可在设置中交换单击/双击。
-- **接入你选择的模型。** 支持 OpenAI 格式的视觉模型接口，自行填写地址、API Key 和模型名称。
-- **按需保留上下文。** 单击下一题开始新会话；双击下一题把本轮截图与答案带进同一会话；上下文满了会提示，单击可清除上下文，长按退出。
-- **用快捷工具切题。** URI 支持进入或退出连续答题，也能分别触发清除或保留上下文的下一题。
-- **选择答题风格。** 默认先列完答案，短答案优先同行，解析按题意补充。可在主界面保存自己的答题偏好。
-- **需要时再搜索。** 可选接入 DeepSeek 网页搜索，由模型按需查询公开资料。
-- **贴合你的屏幕。** Material 3 莫奈配色，支持调整答案区域的位置、大小与透明度。
+- **Getaran kecil, lepaskan untuk mulai.** Setelah tahan lama mencapai ambang waktu, akan terasa getaran; lepaskan untuk masuk mode menjawab berturut-turut. Ketuk untuk soal berikutnya (bawaan: tanpa konteks), ketuk dua kali untuk soal berikutnya (bawaan: dengan konteks); tahan lagi untuk keluar. Ketuk dan ketuk dua kali bisa ditukar di pengaturan.
+- **Terhubung ke model pilihanmu.** Mendukung endpoint model visual berformat OpenAI; isi sendiri alamat, API Key, dan nama model.
+- **Konteks disimpan sesuai kebutuhan.** Ketuk untuk soal berikutnya dan mulai sesi baru; ketuk dua kali untuk membawa tangkapan layar dan jawaban putaran ini ke sesi yang sama; jika konteks penuh akan ada pemberitahuan, ketuk untuk menghapus konteks, tahan untuk keluar.
+- **Pindah soal dengan alat cepat.** URI mendukung masuk atau keluar mode menjawab berturut-turut, serta memicu soal berikutnya dengan atau tanpa konteks secara terpisah.
+- **Pilih gaya menjawab.** Bawaannya semua jawaban didaftar lebih dulu, jawaban pendek diutamakan sebaris, dan penjelasan ditambahkan sesuai kebutuhan soal. Preferensi menjawab bisa disimpan di layar utama.
+- **Cari saat diperlukan.** Opsional terhubung ke pencarian web DeepSeek, dan model akan mencari materi publik sesuai kebutuhan.
+- **Menyesuaikan layarmu.** Warna Monet Material 3, dengan pengaturan posisi, ukuran, dan transparansi area jawaban.
 
-## 快速开始
 
-### 1. 准备设备
+## Mulai cepat
 
-- Android **12 或更高版本**。
-- 已获取 **Root** 权限。
-- 已安装并能够正常使用 **LSPosed**。
-- 准备支持图片输入的模型接口与 API Key。
+### 1. Siapkan perangkat
 
-触发采用 Android 通用状态栏入口，不依赖小米专有类。不同 ROM 的系统接口仍有差异，安装成功不代表设备已经完整适配。
+- Android **12 atau lebih baru**.
+- Akses **Root** sudah diperoleh.
+- **LSPosed** sudah terpasang dan berfungsi normal.
+- Endpoint model yang mendukung input gambar beserta API Key.
 
-### 2. 安装与激活
+Pemicu memakai pintu masuk status bar standar Android dan tidak bergantung pada kelas khusus Xiaomi. Antarmuka sistem tetap berbeda antar ROM, jadi pemasangan yang berhasil belum tentu berarti perangkat sepenuhnya didukung.
 
-1. 从[官网下载安装包](https://ansit.tgwgroup.ltd/#download)，安装并打开 AnsIt。
-2. 按应用内引导允许 Root 权限。
-3. 在 **LSPosed → 模块 → AnsIt** 中启用模块。
-4. 作用域仅勾选 **系统界面（com.android.systemui）**。
-5. 返回 AnsIt，通过引导中的入口**重启 SystemUI**，等待状态栏恢复。
+### 2. Pasang dan aktifkan
 
-### 3. 连接模型
+1. [Unduh paket dari situs resmi](https://ansit.tgwgroup.ltd/#download), pasang, lalu buka AnsIt.
+2. Izinkan akses Root mengikuti panduan dalam aplikasi.
+3. Aktifkan modul di **LSPosed → Modul → AnsIt**.
+4. Centang cakupan hanya **Antarmuka Sistem (com.android.systemui)**.
+5. Kembali ke AnsIt, **mulai ulang SystemUI** lewat pintu masuk pada panduan, lalu tunggu status bar kembali.
 
-在「模型配置」中填写：
+### 3. Hubungkan model
 
-| 配置项 | 填写内容 |
+Isi pada「Konfigurasi model」:
+
+| Item | Isi |
 | --- | --- |
-| 接口地址 | 服务商提供的 OpenAI 兼容地址，支持根地址、`/v1` 或完整的 `/chat/completions` 地址 |
-| API Key | 对应服务商的 API Key |
-| 模型名称 | 服务商提供的、支持图片输入的模型 ID |
+| Alamat API | Alamat kompatibel OpenAI dari penyedia; mendukung alamat dasar, `/v1`, atau alamat `/chat/completions` lengkap |
+| API Key | API Key dari penyedia terkait |
+| Nama model | ID model dari penyedia yang mendukung input gambar |
 
-点击 **「检测并保存」**，检测通过后即可使用。纯文本模型无法完成识屏解答。
+Ketuk **「Uji dan simpan」**; setelah pengujian lolos, AnsIt siap dipakai. Model teks saja tidak dapat menyelesaikan pemindaian layar.
 
-检测会发送测试图片，并产生真实 API 请求；费用按你所用服务商的规则计算。
+Pengujian mengirim gambar uji dan menghasilkan permintaan API nyata; biaya mengikuti aturan penyedia yang kamu gunakan.
 
-### 4. 开始答题
+### 4. Mulai menjawab
 
-1. 在 AnsIt 中点击 **「开始」**，等待服务就绪。
-2. 打开要提问的画面，**长按状态栏电池附近**。
-3. 感到轻振后松手，进入连续答题并等待屏幕上出现解答。
-4. **单击电池**：下一题，不保留上下文；**双击电池**：下一题，保留上下文。
-5. 再次长按同一区域退出连续答题。上下文满后，单击可清除上下文并继续，长按退出。
+1. Ketuk **「Mulai」** di AnsIt, lalu tunggu layanan siap.
+2. Buka layar yang berisi soal, lalu **tahan di sekitar baterai pada status bar**.
+3. Setelah terasa getaran, lepaskan untuk masuk mode menjawab berturut-turut dan tunggu jawaban muncul di layar.
+4. **Ketuk baterai**: soal berikutnya tanpa konteks; **ketuk dua kali baterai**: soal berikutnya dengan konteks.
+5. Tahan lagi di area yang sama untuk keluar dari mode menjawab berturut-turut. Jika konteks penuh, ketuk untuk menghapus konteks dan lanjut, atau tahan untuk keluar.
 
-电池布局无法识别时，**长按状态栏最右侧**。没有振动马达的设备，可按住至设置的长按时间后松手。
+Jika tata letak baterai tidak dikenali, **tahan ujung paling kanan status bar**. Pada perangkat tanpa motor getaran, tahan sampai waktu tahan yang diatur lalu lepaskan.
 
-使用结束后，在应用内点击 **「停止」**。关闭设置页面不会停止已启动的服务。
+Setelah selesai, ketuk **「Hentikan」** di aplikasi. Menutup halaman pengaturan tidak menghentikan layanan yang sudah berjalan.
 
-### 通过 URI 触发答题
+### Memicu jawaban lewat URI
 
-先在 AnsIt 启动服务，再从已解锁的屏幕用快捷工具打开 URI。
+Mulai layanan di AnsIt terlebih dahulu, lalu buka URI dari alat pintasan pada layar yang sudah tidak terkunci.
 
-- `ansit://` 或 `ansit://trigger`：识屏并进入连续答题，再执行一次退出。
-- `ansit://next`：在连续答题中清除先前上下文并切到下一题。
-- `ansit://next-context`：在连续答题中保留上下文并切到下一题。
+- `ansit://` atau `ansit://trigger`: memindai layar dan masuk mode menjawab berturut-turut; jalankan sekali lagi untuk keluar.
+- `ansit://next`: dalam mode menjawab berturut-turut, hapus konteks sebelumnya dan pindah ke soal berikutnya.
+- `ansit://next-context`: dalam mode menjawab berturut-turut, pertahankan konteks dan pindah ke soal berikutnya.
 
-切题需要等当前答案生成完成。两条切题链接的行为独立于单击和双击的交换设置。
+Pindah soal harus menunggu jawaban saat ini selesai dibuat. Perilaku kedua tautan pindah soal tidak terpengaruh pengaturan tukar ketuk dan ketuk dua kali.
 
-### 可选：自定义答题提示词
+### Opsional: prompt menjawab khusus
 
-在主界面的「答题提示词」中补充语言、格式或解析详略。例如「英语题用英文作答，计算题只补一行关键算式」。最多可填 1000 个字符，保存后从下一题生效。清空并保存即可恢复默认。
+Tambahkan bahasa, format, atau tingkat kedetail penjelasan pada「Prompt menjawab」di layar utama. Contoh: "jawab soal bahasa Inggris dalam bahasa Inggris; untuk soal hitung cukup tambahkan satu baris rumus kunci". Maksimal 1000 karakter; berlaku mulai soal berikutnya setelah disimpan. Kosongkan dan simpan untuk kembali ke bawaan.
 
-### 可选：启用网页搜索
+### Opsional: aktifkan pencarian web
 
-在「DeepSeek 网页搜索」中填写 DeepSeek 平台 API Key，打开 **「允许 AI 按需搜索」**，再点击 **「检测并保存」**。
+## Pertanyaan umum
 
-启用搜索时，主模型需要同时支持图片输入和工具调用。按界面提示完成检测后，模型会在需要资料时搜索，也可以直接回答。关闭搜索会保留 Key，方便下次启用。
+**Menahan baterai tidak ada reaksi?**
 
-## 常见问题
+Pastikan layanan sudah dimulai, modul LSPosed aktif, dan cakupannya benar, lalu mulai ulang SystemUI sekali lagi. Untuk tata letak baterai khusus, coba tahan ujung paling kanan status bar. Pemicu tidak bekerja saat layar terkunci, layanan berhenti, atau status tidak bisa dipastikan; jika status bar disembunyikan dalam mode layar penuh, tampilkan dulu status bar.
 
-**按住电池没有反应？**
+**Ketuk/ketuk dua kali tidak ada reaksi?**
 
-先确认服务已经开始、LSPosed 模块已启用且作用域正确，再重启一次 SystemUI。特殊电池布局可尝试长按状态栏最右侧。锁屏、服务停止或状态无法确认时不会触发；全屏隐藏状态栏时，需要先调出状态栏。
+Saat soal sedang diproses, ketuk dan ketuk dua kali akan diabaikan; coba lagi setelah jawaban muncul. Jika konteks penuh, ketuk dua kali hanya menampilkan pemberitahuan; ketuk untuk menghapus konteks dan lanjut, atau keluar dengan tahan lama lalu mulai ulang.
 
-**单击/双击没有反应？**
+**Apa yang perlu dilakukan setelah memperbarui dengan nama paket sama?**
 
-当前题目还在请求中时，单击/双击会被忽略，等答案出现后再试。上下文已满时双击只会提示，单击可清除上下文继续，长按退出后也可以重新开始。
+Buka AnsIt, biarkan aplikasi memeriksa status layanan Root dan modul, lalu mulai ulang SystemUI sekali agar modul baru berlaku. Menimpa APK saja tidak akan mengganti kode lama yang sudah dimuat di SystemUI.
 
-**同包名安装更新后需要做什么？**
+**Ke mana tangkapan layar dikirim?**
 
-打开 AnsIt，让应用检查 Root 服务与模块状态，然后重启一次 SystemUI，使新模块生效。仅覆盖 APK 不会替换已经加载到 SystemUI 中的旧代码。
+Tangkapan layar dan prompt menjawab khusus yang tersimpan dikirim langsung ke endpoint model yang kamu isi; situs resmi AnsIt tidak menjadi perantara. Saat pindah soal dengan konteks, permintaan juga menyertakan tangkapan layar dan jawaban sebelumnya dalam sesi tersebut. Jika pencarian web aktif, kata kunci pencarian dikirim ke DeepSeek. API Key disimpan di direktori privat aplikasi; gunakan endpoint dan lingkungan perangkat yang tepercaya.
 
-**截图会发送到哪里？**
+**Apakah jawaban AI selalu benar?**
 
-截图和已保存的自定义答题提示词直接发送到你填写的模型接口，AnsIt 官网不参与中转。保留上下文切题时，请求还会包含本次会话中的先前截图和答案。启用网页搜索时，搜索关键词会发送到 DeepSeek。API Key 保存在应用私有目录中，请使用可信的接口与设备环境。
+Kejelasan gambar, kondisi soal, dan kemampuan model memengaruhi hasil, jadi periksa kembali untuk hal-hal penting.
 
-**AI 的答案一定正确吗？**
+Penjelasan lain ada di [panduan penggunaan](https://ansit.tgwgroup.ltd/guide/) dan [penjelasan data](https://ansit.tgwgroup.ltd/privacy/).
 
-识屏清晰度、题目条件与模型能力都会影响答案，重要结果请自行核对。
+## Penulis dan umpan balik
 
-更多说明见[使用指南](https://ansit.tgwgroup.ltd/guide/)与[数据说明](https://ansit.tgwgroup.ltd/privacy/)。
+Dikembangkan oleh **[AntiOblivionis](https://github.com/AntiOblivionis)**.
 
-## 作者与反馈
+- Halaman pribadi: [id.tgwgroup.ltd](https://id.tgwgroup.ltd)
+- Situs proyek: [ansit.tgwgroup.ltd](https://ansit.tgwgroup.ltd)
+- Laporan masalah: [GitHub Issues](https://github.com/AntiOblivionis/AnsIt/issues)
+- Email: [antioblivionis@gmail.com](mailto:antioblivionis@gmail.com)
 
-由 **[AntiOblivionis](https://github.com/AntiOblivionis)** 开发。
+Umpan balik kompatibilitas perangkat, saran perbaikan, dan Pull Request sangat diterima. Saat melaporkan masalah, sebutkan versi aplikasi, versi Android/ROM, dan langkah reproduksi, serta samarkan data pribadi dan API Key pada tangkapan layar maupun log.
 
-- 个人主页：[id.tgwgroup.ltd](https://id.tgwgroup.ltd)
-- 项目官网：[ansit.tgwgroup.ltd](https://ansit.tgwgroup.ltd)
-- 问题反馈：[GitHub Issues](https://github.com/AntiOblivionis/AnsIt/issues)
-- 邮箱：[antioblivionis@gmail.com](mailto:antioblivionis@gmail.com)
+## Dukung proyek
 
-欢迎提交设备兼容性反馈、改进建议与 Pull Request。反馈问题时，请说明应用版本、Android / ROM 版本与复现步骤，并隐去截图、日志中的个人信息及 API Key。
+Jika AnsIt bermanfaat, kamu bisa secara sukarela [mendukung penulis](https://tgwgroup.ltd/2025/10/19/support-me/). Terima kasih atas dukungannya!
 
-## 支持项目
+## Lisensi
 
-如果 AnsIt 对你有帮助，欢迎自愿[打赏支持作者](https://tgwgroup.ltd/2025/10/19/support-me/)，感谢你的支持！
-
-## 开源协议
-
-本项目采用 **[MIT License](LICENSE)**，允许使用、修改与分发，请保留版权及许可声明。第三方组件遵循各自的许可证。
+Proyek ini memakai **[Lisensi MIT](LICENSE)**; penggunaan, modifikasi, dan distribusi diizinkan selama pemberitahuan hak cipta dan lisensi dipertahankan. Komponen pihak ketiga mengikuti lisensinya masing-masing.
 
 Copyright © 2026 AntiOblivionis.
+
+
+Isi API Key platform DeepSeek pada「Pencarian web DeepSeek」, aktifkan **「Izinkan AI mencari sesuai kebutuhan」**, lalu ketuk **「Uji dan simpan」**.
+
+Saat pencarian aktif, model utama harus mendukung input gambar sekaligus pemanggilan alat. Setelah pengujian sesuai petunjuk di layar selesai, model akan mencari ketika memerlukan materi dan tetap bisa menjawab langsung. Menonaktifkan pencarian tetap menyimpan Key agar mudah diaktifkan lagi.

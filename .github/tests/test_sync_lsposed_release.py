@@ -173,7 +173,7 @@ class SyncTest(unittest.TestCase):
 class ReadmeSyncTest(unittest.TestCase):
     def setUp(self):
         self.files = {
-            (sync.SOURCE, "README.md"): "# AnsIt\r\n中文说明\r\n".encode("utf-8"),
+            (sync.SOURCE, "README.md"): "# AnsIt\r\nDeskripsi dalam Bahasa Indonesia\r\n".encode("utf-8"),
             (sync.SOURCE, "LICENSE"): b"MIT license\n",
             (sync.SOURCE, "design/ansit-icon.svg"): b"<svg></svg>\n",
             (sync.TARGET, "README.md"): b"previous README\n",

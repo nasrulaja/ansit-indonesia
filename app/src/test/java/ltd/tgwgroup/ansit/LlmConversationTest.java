@@ -13,45 +13,45 @@ public class LlmConversationTest {
     private static final String KEY = "test-only-credential";
     private static List<JSONObject> history() throws Exception {
         List<JSONObject> history = new ArrayList<>();
-        history.add(LlmCall.imageMessage("previous-image", "上一题"));
-        history.add(LlmCall.assistantMessage("上一题答案"));
+        history.add(LlmCall.imageMessage("previous-image", "soal sebelumnya"));
+        history.add(LlmCall.assistantMessage("jawaban soal sebelumnya"));
         return history;
     }
     @Test public void continuousTurnCarriesPriorScreenshotsAndAnswers() throws Exception {
         try (MockWebServer server = new MockWebServer()) {
-            server.enqueue(new MockResponse().setBody("{\"choices\":[{\"message\":{\"content\":\"下一题答案\"}}]}"));
+            server.enqueue(new MockResponse().setBody("{\"choices\":[{\"message\":{\"content\":\"jawaban soal berikutnya\"}}]}"));
             server.start();
             ApiConfig config = new ApiConfig(server.url("/v1").toString(), KEY, "vision");
-            assertEquals("下一题答案", new LlmCall().answerImage(config, "current-image", null, history()));
+            assertEquals("jawaban soal berikutnya", new LlmCall().answerImage(config, "current-image", null, history()));
             JSONObject request = new JSONObject(server.takeRequest().getBody().readUtf8());
             JSONArray messages = request.getJSONArray("messages");
             assertEquals(4, messages.length());
             assertEquals("system", messages.getJSONObject(0).getString("role"));
-            assertTrue(messages.getJSONObject(0).getString("content").contains("连续答题会话"));
+            assertTrue(messages.getJSONObject(0).getString("content").contains("sesi menjawab berkelanjutan"));
             assertEquals("user", messages.getJSONObject(1).getString("role"));
-            assertEquals("上一题答案", messages.getJSONObject(2).getString("content"));
+            assertEquals("jawaban soal sebelumnya", messages.getJSONObject(2).getString("content"));
             assertEquals("user", messages.getJSONObject(3).getString("role"));
             String image = messages.getJSONObject(3).getJSONArray("content").getJSONObject(1)
                 .getJSONObject("image_url").getString("url");
             assertEquals("data:image/png;base64,current-image", image);
             assertTrue(messages.getJSONObject(3).getJSONArray("content").getJSONObject(0)
-                .getString("text").contains("下一题"));
+                .getString("text").contains("soal berikutnya"));
         }
     }
     @Test public void emptyHistoryKeepsTheIndependentConversationShape() throws Exception {
         try (MockWebServer server = new MockWebServer()) {
-            server.enqueue(new MockResponse().setBody("{\"choices\":[{\"message\":{\"content\":\"新答案\"}}]}"));
+            server.enqueue(new MockResponse().setBody("{\"choices\":[{\"message\":{\"content\":\"jawaban baru\"}}]}"));
             server.start();
             ApiConfig config = new ApiConfig(server.url("/v1").toString(), KEY, "vision");
-            assertEquals("新答案", new LlmCall().answerImage(config, "frame", null, java.util.Collections.emptyList()));
+            assertEquals("jawaban baru", new LlmCall().answerImage(config, "frame", null, java.util.Collections.emptyList()));
             JSONArray messages = new JSONObject(server.takeRequest().getBody().readUtf8()).getJSONArray("messages");
             assertEquals(2, messages.length());
             String system = messages.getJSONObject(0).getString("content");
-            assertFalse(system.contains("连续答题会话"));
-            assertTrue(system.contains("先列完所有答案，再补充说明"));
-            assertTrue(system.contains("短答案优先同行排列"));
-            assertTrue(system.contains("默认省略解析"));
-            assertTrue(system.contains("120 个汉字以内为目标"));
+            assertFalse(system.contains("sesi menjawab berkelanjutan"));
+            assertTrue(system.contains("daftarkan semua jawaban terlebih dahulu, baru tambahkan penjelasan"));
+            assertTrue(system.contains("Jawaban pendek diutamakan sebaris"));
+            assertTrue(system.contains("lewati penjelasan"));
+            assertTrue(system.contains("sekitar 120 kata"));
             assertEquals(LlmCall.FRESH_QUESTION, messages.getJSONObject(1).getJSONArray("content")
                 .getJSONObject(0).getString("text"));
         }
@@ -72,7 +72,7 @@ public class LlmConversationTest {
                 JSONObject current = messages.getJSONObject(messages.length() - 1);
                 assertEquals("user", current.getString("role"));
                 JSONArray parts = current.getJSONArray("content");
-                assertTrue(parts.getJSONObject(0).getString("text").endsWith("用户保存的答题偏好\n" + prompt.text()));
+                assertTrue(parts.getJSONObject(0).getString("text").endsWith("Preferensi menjawab yang disimpan pengguna\n" + prompt.text()));
                 assertEquals("data:image/png;base64,frame", parts.getJSONObject(1).getJSONObject("image_url").getString("url"));
             }
         }
@@ -85,7 +85,7 @@ public class LlmConversationTest {
             ApiConfig config = new ApiConfig(server.url("/v1").toString(), KEY, "vision");
             LlmCall.ContextFull full = assertThrows(LlmCall.ContextFull.class,
                 () -> new LlmCall().answerImage(config, "current", null, history()));
-            assertEquals("上下文已满", full.getMessage());
+            assertEquals("Konteks sudah penuh", full.getMessage());
         }
     }
     @Test public void payloadTooLargeAlsoBecomesContextFull() throws Exception {

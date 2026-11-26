@@ -24,7 +24,7 @@ public final class RootServiceStarter {
     static void start(String installedApk, File log) throws Exception {
         Result result = execute(installedApk, "bootstrap " + quote(installedApk) + " " + quote(log.getAbsolutePath()), 90);
         if (result.exitCode != 0 || !hasLine(result.output, "ANSIT_SERVICE_READY " + RootMain.SERVICE_VERSION))
-            throw new IOException("启动失败，请允许 AnsIt 的 Root 权限后重试");
+            throw new IOException("Gagal memulai; izinkan akses Root untuk AnsIt lalu coba lagi");
     }
     static State state(String installedApk) throws Exception {
         Result result = execute(installedApk, "manage state", 15);
@@ -37,46 +37,46 @@ public final class RootServiceStarter {
     static void restartSystemUi(String installedApk) throws Exception {
         Result result = execute(installedApk, "restart-systemui", 20);
         if (result.exitCode != 0 || !hasLine(result.output, "ANSIT_SYSTEMUI_RESTART_SENT"))
-            throw new IOException("未能重启系统界面，请在 Root 管理器检查授权或手动重启");
+            throw new IOException("Gagal memulai ulang SystemUI; periksa izin di pengelola Root atau mulai ulang secara manual");
     }
     static void stop(String installedApk) throws Exception {
         Result result = execute(installedApk, "manage stop", 20);
-        if (parseState(result.output, result.exitCode) != State.STOPPED) throw new IOException("服务未确认停止，请重试");
+        if (parseState(result.output, result.exitCode) != State.STOPPED) throw new IOException("Layanan belum terkonfirmasi berhenti, coba lagi");
     }
     static void triggerUri(String installedApk, TriggerProtocol.UriAction action) throws IOException, InterruptedException {
         Result result = execute(installedApk, "manage " + action.argument, 10);
         if (result.exitCode == 0) {
             if (hasLine(result.output, TriggerProtocol.URI_TRIGGERED)) return;
             if (hasLine(result.output, "ANSIT_SERVICE_STOPPED"))
-                throw new IOException("请先在 AnsIt 启动答题服务");
+                throw new IOException("Mulai dulu layanan menjawab di AnsIt");
             if (hasLine(result.output, TriggerProtocol.URI_NEEDS_SESSION))
-                throw new IOException("请先进入连续答题再切题");
+                throw new IOException("Masuk ke mode menjawab berkelanjutan dulu sebelum pindah soal");
             if (hasLine(result.output, TriggerProtocol.URI_ANSWER_PENDING))
-                throw new IOException("当前答案正在生成，请稍后切题");
+                throw new IOException("Jawaban saat ini masih dibuat, pindah soal nanti");
             if (hasLine(result.output, TriggerProtocol.UNAVAILABLE))
-                throw new IOException("请解锁屏幕，并确认 AnsIt 的答题服务已就绪");
+                throw new IOException("Buka kunci layar dan pastikan layanan menjawab AnsIt sudah siap");
         }
-        throw new IOException("无法触发答题，请在 AnsIt 检查服务和 Root 授权");
+        throw new IOException("Tidak bisa memicu jawaban; periksa layanan dan izin Root di AnsIt");
     }
     static void refreshOverlay(String installedApk) throws Exception {
         Result result = execute(installedApk, "refresh-overlay", 20);
         if (result.exitCode != 0 || !(hasLine(result.output, "ANSIT_OVERLAY_APPLIED") || hasLine(result.output, "ANSIT_OVERLAY_SAVED")))
-            throw new IOException("显示设置已保存，但未确认当前答案刷新");
+            throw new IOException("Pengaturan tampilan tersimpan, tetapi penyegaran jawaban saat ini belum terkonfirmasi");
     }
     static void prepareAdjustment(String installedApk) throws Exception {
         Result result = execute(installedApk, "prepare-adjustment", 20);
         if (result.exitCode != 0 || !hasLine(result.output, "ANSIT_EDITOR_READY"))
-            throw new IOException("未能收起当前答案，请检查服务后重试");
+            throw new IOException("Gagal menyembunyikan jawaban saat ini; periksa layanan lalu coba lagi");
     }
     static State parseState(String output, int exitCode) throws IOException {
         boolean running = hasLine(output, "ANSIT_SERVICE_RUNNING");
         boolean stopped = hasLine(output, "ANSIT_SERVICE_STOPPED");
-        if (exitCode != 0 || running == stopped) throw new IOException("无法确认服务状态，请检查 Root 授权后重试");
+        if (exitCode != 0 || running == stopped) throw new IOException("Tidak bisa memastikan status layanan; periksa izin Root lalu coba lagi");
         return running ? State.RUNNING : State.STOPPED;
     }
     static Snapshot parseInspection(String output, int exitCode) throws IOException {
         State state = parseState(output, exitCode);
-        if (!hasLine(output, "ANSIT_ROOT_OK")) throw new IOException("请允许 AnsIt 的 Root 权限后重新检查");
+        if (!hasLine(output, "ANSIT_ROOT_OK")) throw new IOException("Izinkan akses Root untuk AnsIt lalu periksa ulang");
         String version = "", apk = "", hookVersion = "", hookApk = "";
         Hook hook = Hook.UNKNOWN;
         int identities = 0, hooks = 0;
@@ -84,17 +84,17 @@ public final class RootServiceStarter {
             if (line.startsWith("ANSIT_SERVICE_IDENTITY ")) {
                 String[] values = line.split(" ");
                 if (values.length != 3 || !values[1].matches("[A-Za-z0-9._-]+") || !values[2].matches("legacy|[a-f0-9]{64}"))
-                    throw new IOException("服务版本响应异常，请重试");
+                    throw new IOException("Respons versi layanan tidak wajar, coba lagi");
                 identities++; version = values[1]; apk = values[2];
             } else if (line.startsWith("ANSIT_HOOK_LOADED ")) {
                 String[] values = line.split(" ");
                 if (values.length != 3 || !values[1].matches("[A-Za-z0-9._-]+") || !values[2].matches("[a-f0-9]{64}"))
-                    throw new IOException("模块状态响应异常，请重试");
+                    throw new IOException("Respons status modul tidak wajar, coba lagi");
                 hooks++; hook = Hook.LOADED; hookVersion = values[1]; hookApk = values[2];
             } else if (line.equals("ANSIT_HOOK_ABSENT")) { hooks++; hook = Hook.ABSENT; }
             else if (line.equals("ANSIT_HOOK_UNKNOWN")) { hooks++; hook = Hook.UNKNOWN; }
         }
-        if (hooks != 1 || identities != (state == State.RUNNING ? 1 : 0)) throw new IOException("自检响应不完整，请重新检查");
+        if (hooks != 1 || identities != (state == State.RUNNING ? 1 : 0)) throw new IOException("Respons pemeriksaan mandiri tidak lengkap, periksa ulang");
         return new Snapshot(state, version, apk, hook, hookVersion, hookApk);
     }
     private static boolean hasLine(String output, String expected) {
@@ -116,7 +116,7 @@ public final class RootServiceStarter {
         }, "ansit-root-result");
         reader.setDaemon(true); reader.start();
         if (!root.waitFor(timeout, TimeUnit.SECONDS)) {
-            root.destroy(); throw new IOException("Root 授权或服务操作超时，请重试");
+            root.destroy(); throw new IOException("Izin Root atau operasi layanan melewati batas waktu, coba lagi");
         }
         reader.join(2000);
         synchronized (output) { return new Result(root.exitValue(), output.toString()); }

@@ -35,3 +35,5 @@ scripts/publish_website.py
 /LLM_ACCEPTANCE.md
 /SERVICE_CONTROL.md
 /THREE_CHECKS.md
+.mirror-init.gradle
+build-out.log

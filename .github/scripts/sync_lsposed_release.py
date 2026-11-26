@@ -98,7 +98,7 @@ def sync_readme_files(source_token, target_token, *, verify_only=False):
         if verify_only:
             print(f"Would sync upstream file: {path}")
             continue
-        data = {"message": f"同步上游 {path}", "branch": "main",
+        data = {"message": f"Sinkronisasi upstream {path}", "branch": "main",
                 "content": base64.b64encode(content).decode("ascii")}
         if previous_sha:
             data["sha"] = previous_sha
@@ -179,7 +179,7 @@ def inspect_apk(path):
 def release_body(source):
     marker = f"<!-- ansit-upstream-release-id:{source['id']} -->"
     original = (source.get("body") or "").strip()
-    return (original + "\n\n" if original else "") + f"[原始 Release]({source['html_url']})\n\n{marker}\n"
+    return (original + "\n\n" if original else "") + f"[Release asli]({source['html_url']})\n\n{marker}\n"
 
 
 def find_mirrored(source_id, releases):

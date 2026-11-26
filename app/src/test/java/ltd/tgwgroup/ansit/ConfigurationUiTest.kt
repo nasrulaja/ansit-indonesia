@@ -36,7 +36,7 @@ class ConfigurationUiTest {
     @Test fun modelSaveButtonStartsTheCheckAction() {
         var checks = 0
         compose.setContent { AnsItTheme { AnsItContent(MainState(), onSave = { checks++ }) } }
-        compose.onNodeWithTag("model_save_check").performScrollTo().assertTextEquals("检测并保存").performClick()
+        compose.onNodeWithTag("model_save_check").performScrollTo().assertTextEquals("Uji dan simpan").performClick()
         compose.runOnIdle { assertEquals(1, checks) }
     }
     @Test fun searchConfigurationCanBeEnabledAndCheckedIndependently() {
@@ -45,7 +45,7 @@ class ConfigurationUiTest {
         compose.setContent { AnsItTheme { AnsItContent(state.value,
             onSearchEdit = { state.value = state.value.copy(search = it) }, onSearchSave = { checks++ }) } }
         compose.onNodeWithTag("search_enabled").performScrollTo().performClick()
-        compose.onNodeWithTag("search_save_check").performScrollTo().assertTextEquals("检测并保存").performClick()
+        compose.onNodeWithTag("search_save_check").performScrollTo().assertTextEquals("Uji dan simpan").performClick()
         compose.runOnIdle { assertEquals(1, checks); assertEquals(true, state.value.search.enabled) }
         render("search-settings")
     }
@@ -54,14 +54,14 @@ class ConfigurationUiTest {
         val state = MainState(saving = true,
             snapshot = RootServiceStarter.Snapshot(RootServiceStarter.State.RUNNING, "", "", RootServiceStarter.Hook.ABSENT, "", ""))
         compose.setContent { AnsItTheme { AnsItContent(state, onCancelValidation = { cancels++ }) } }
-        compose.onNodeWithTag("service_control").assertTextEquals("停止").assertIsEnabled()
+        compose.onNodeWithTag("service_control").assertTextEquals("Hentikan").assertIsEnabled()
         compose.onNodeWithTag("model_save_check").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithTag("cancel_model_check").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, cancels) }
     }
     @Test fun disabledSearchHasAnExplicitSaveOffAction() {
         compose.setContent { AnsItTheme { AnsItContent(MainState(search = SearchForm(false, "expired-key"))) } }
-        compose.onNodeWithTag("search_save_check").performScrollTo().assertTextEquals("保存关闭状态").assertIsEnabled()
+        compose.onNodeWithTag("search_save_check").performScrollTo().assertTextEquals("Simpan status nonaktif").assertIsEnabled()
     }
     @Test fun answerPromptCanBeSavedAndClearedFromSettings() {
         val model = compose.runOnIdle { ViewModelProvider(compose.activity)[MainViewModel::class.java] }
@@ -78,10 +78,10 @@ class ConfigurationUiTest {
         awaitSettings { !model.state.value.promptLoading }
         compose.onNodeWithTag("save_answer_prompt").performScrollTo().assertIsNotEnabled()
         val field = compose.onNodeWithTag("answer_prompt")
-        field.performScrollTo().performTextReplacement("字".repeat(AnswerPromptConfig.MAX_LENGTH + 1))
+        field.performScrollTo().performTextReplacement("a".repeat(AnswerPromptConfig.MAX_LENGTH + 1))
         compose.onNodeWithTag("save_answer_prompt").performScrollTo().assertIsNotEnabled()
 
-        val preference = "用英文作答\n保留关键算式"
+        val preference = "Jawab dalam bahasa Inggris\nSertakan rumus kunci"
         field.performScrollTo().performTextReplacement(preference)
         compose.onNodeWithTag("save_answer_prompt").performScrollTo().assertIsEnabled().performClick()
         awaitSettings { model.state.value.savedPromptText == preference && !model.state.value.promptSaving }

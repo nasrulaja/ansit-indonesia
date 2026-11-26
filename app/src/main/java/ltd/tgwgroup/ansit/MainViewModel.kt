@@ -127,7 +127,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
                     triggerHoldMillis = trigger?.holdMillis ?: TriggerConfig.DEFAULT_MS,
                     triggerSwap = trigger?.swapTaps ?: false, triggerSavedSwap = trigger?.swapTaps ?: false,
                     triggerLoading = false, triggerDirty = trigger == null, triggerError = trigger == null,
-                    triggerNote = if (trigger == null) "触发设置读取失败，请重新保存" else null)
+                    triggerNote = if (trigger == null) "Gagal membaca pengaturan pemicu, simpan ulang" else null)
             }
         }
     }
@@ -149,11 +149,11 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
             try {
                 withContext(Dispatchers.IO) { PrivateSettings.write(promptFile, config.json()) }
                 mutable.update { it.copy(promptText = config.text(), savedPromptText = config.text(), promptReadFailed = false) }
-                val message = if (config.text().isEmpty()) "已恢复默认提示词，下次答题时生效"
-                    else "提示词已保存，下次答题时生效"
+                val message = if (config.text().isEmpty()) "Prompt dikembalikan ke bawaan, berlaku mulai soal berikutnya"
+                    else "Prompt disimpan, berlaku mulai soal berikutnya"
                 notices.send(UiNotice(message, saved = true))
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { notices.send(UiNotice("提示词保存失败，请重试")) }
+            catch (_: Exception) { notices.send(UiNotice("Gagal menyimpan prompt, coba lagi")) }
             finally { mutable.update { it.copy(promptSaving = false) } }
         }
     }
@@ -171,7 +171,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
         if (state.value.triggerLoading || state.value.triggerSaving) return
         val millis = state.value.triggerText.toIntOrNull()
         if (millis == null || millis !in TriggerConfig.MIN_MS..TriggerConfig.MAX_MS) {
-            mutable.update { it.copy(triggerNote = "请输入 200–3000 的整数毫秒", triggerError = true) }
+            mutable.update { it.copy(triggerNote = "Masukkan bilangan bulat 200–3000 milidetik", triggerError = true) }
             return
         }
         mutable.update { it.copy(triggerSaving = true, triggerNote = null, triggerError = false) }
@@ -179,12 +179,12 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
             try {
                 val swap = state.value.triggerSwap
                 withContext(Dispatchers.IO) { PrivateSettings.write(triggerFile, TriggerConfig(millis, swap).json()) }
-                val message = "已保存，从下一次长按开始使用新设置"
+                val message = "Tersimpan; pengaturan baru dipakai mulai tekan-lama berikutnya"
                 mutable.update { it.copy(triggerText = millis.toString(), triggerHoldMillis = millis,
                     triggerSavedSwap = swap, triggerDirty = false, triggerNote = message) }
                 notices.send(UiNotice(message, saved = true))
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { mutable.update { it.copy(triggerNote = "未能确认触发设置保存，请重试", triggerError = true) } }
+            catch (_: Exception) { mutable.update { it.copy(triggerNote = "Gagal memastikan pengaturan pemicu tersimpan, coba lagi", triggerError = true) } }
             finally { mutable.update { it.copy(triggerSaving = false) } }
         }
     }
@@ -204,13 +204,13 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
                     checks.saveSearch(call, config, model, searchFile)
                 }
                 savedSearch = form
-                val message = result + "，已保存"
+                val message = result + "; tersimpan"
                 mutable.update { it.copy(searchDirty = it.search != form, searchCheck = message,
                     searchCheckPassed = if (!form.enabled) null else true) }
                 notices.send(UiNotice(message, saved = true))
             } catch (cancelled: CancellationException) {
                 if (!kotlin.coroutines.coroutineContext.isActive) throw cancelled
-                mutable.update { it.copy(searchCheck = "检测已取消，原配置未更改", searchCheckPassed = null) }
+                mutable.update { it.copy(searchCheck = "Pengujian dibatalkan, konfigurasi lama tidak diubah", searchCheckPassed = null) }
             } catch (error: Exception) {
                 val message = validationMessage(error)
                 mutable.update { it.copy(searchCheck = message, searchCheckPassed = false) }
@@ -259,18 +259,18 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
                         target.finishWrite(output)
                     } catch (error: Exception) { target.failWrite(output); throw error }
                 }
-                var message = "显示设置已保存，下次识屏使用新布局"
+                var message = "Pengaturan tampilan tersimpan; pemindaian berikutnya memakai tata letak baru"
                 if (state.value.service == RootServiceStarter.State.RUNNING) {
                     val refreshed = withContext(Dispatchers.IO) {
                         try { RootServiceStarter.refreshOverlay(apk); true } catch (_: Exception) { false }
                     }
-                    message = if (refreshed) "显示设置已保存，后续答案使用新布局"
-                        else "显示设置已保存；未确认当前答案刷新，下次识屏时生效"
+                    message = if (refreshed) "Pengaturan tampilan tersimpan; jawaban berikutnya memakai tata letak baru"
+                        else "Pengaturan tampilan tersimpan; penyegaran jawaban saat ini belum terkonfirmasi, berlaku pada pemindaian berikutnya"
                 }
                 mutable.update { it.copy(overlay = config, showAdjustment = false) }
                 notices.send(UiNotice(message))
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { notices.send(UiNotice("显示设置保存失败，请重试")) }
+            catch (_: Exception) { notices.send(UiNotice("Gagal menyimpan pengaturan tampilan, coba lagi")) }
             finally { mutable.update { it.copy(overlaySaving = false) } }
         }
     }
@@ -289,12 +289,12 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
                     checks.saveModel(call, config, search.enabled, configFile)
                 }
                 savedForm = form
-                val message = result + "，已保存"
+                val message = result + "; tersimpan"
                 mutable.update { it.copy(dirty = it.form != form, modelCheck = message, modelCheckPassed = true) }
                 notices.send(UiNotice(message, saved = true))
             } catch (cancelled: CancellationException) {
                 if (!kotlin.coroutines.coroutineContext.isActive) throw cancelled
-                mutable.update { it.copy(modelCheck = "检测已取消，原配置未更改", modelCheckPassed = null) }
+                mutable.update { it.copy(modelCheck = "Pengujian dibatalkan, konfigurasi lama tidak diubah", modelCheckPassed = null) }
             }
             catch (error: Exception) {
                 val message = validationMessage(error)
@@ -307,9 +307,9 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
         }
     }
     private fun validationMessage(error: Exception) = when (error) {
-        is PrivateSettings.SaveNotConfirmed -> error.message ?: "未能确认配置保存，请重试"
-        is ApiConfig.Invalid, is SearchConfig.Invalid, is LlmCall.Failure -> (error.message ?: "检测失败") + "；原配置未更改"
-        else -> "检测或保存失败，请检查配置与网络后重试；原配置未更改"
+        is PrivateSettings.SaveNotConfirmed -> error.message ?: "Gagal memastikan konfigurasi tersimpan, coba lagi"
+        is ApiConfig.Invalid, is SearchConfig.Invalid, is LlmCall.Failure -> (error.message ?: "Pengujian gagal") + "; konfigurasi lama tidak diubah"
+        else -> "Pengujian atau penyimpanan gagal; periksa konfigurasi dan jaringan lalu coba lagi; konfigurasi lama tidak diubah"
     }
     override fun onCleared() { validationCall?.cancel(); super.onCleared() }
 
@@ -336,7 +336,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
         when (state.value.service) {
             RootServiceStarter.State.RUNNING -> operate(Operation.STOP) { ServiceController.stop(backend) }
             RootServiceStarter.State.STOPPED -> operate(Operation.START) {
-                if (state.value.dirty) throw ApiConfig.Invalid("请先保存当前接口配置")
+                if (state.value.dirty) throw ApiConfig.Invalid("Simpan dulu konfigurasi endpoint saat ini")
                 ApiConfig.read(configFile)
                 ServiceController.start(backend, digest)
             }
@@ -357,7 +357,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
                     applySnapshot(current)
                     if (state.value.hookCurrent) break
                 }
-                notices.send(UiNotice(if (state.value.hookCurrent) "系统界面已加载当前版本模块" else "已发送重启请求；若仍未加载，请确认 LSPosed 作用域后重新检查"))
+                notices.send(UiNotice(if (state.value.hookCurrent) "SystemUI sudah memuat modul versi ini" else "Permintaan mulai ulang terkirim; jika belum termuat, periksa cakupan LSPosed lalu periksa ulang"))
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (error: Exception) { recover(error) }
             finally { lastControlFinished = SystemClock.elapsedRealtime(); mutable.update { it.copy(operation = Operation.NONE) } }
@@ -372,7 +372,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
             try {
                 val actual = withContext(Dispatchers.IO) { work() }
                 applySnapshot(actual)
-                if (state.value.operation == Operation.UPDATE) notices.send(UiNotice("Root 服务已更新到当前版本"))
+                if (state.value.operation == Operation.UPDATE) notices.send(UiNotice("Layanan Root sudah diperbarui ke versi ini"))
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (error: Exception) { recover(error) }
             finally { lastControlFinished = SystemClock.elapsedRealtime(); mutable.update { it.copy(operation = Operation.NONE) } }
@@ -392,7 +392,7 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
         // A denied read must not immediately ask for root a second time. Re-read only after a mutation.
         val mutated = state.value.operation in setOf(Operation.START, Operation.STOP, Operation.UPDATE, Operation.RESTART, Operation.ADJUST)
         if (error is ApiConfig.Invalid) {
-            val message = error.message ?: "请先保存接口配置"
+            val message = error.message ?: "Simpan dulu konfigurasi endpoint"
             mutable.update { it.copy(error = message) }
             notices.send(UiNotice(message))
             return
@@ -401,8 +401,8 @@ internal class MainViewModel(application: Application) : AndroidViewModel(applic
         if (actual != null) applySnapshot(actual)
         else mutable.update { it.copy(snapshot = null, root = RootAccess.UNAVAILABLE, hookCurrent = false, serviceCurrent = false) }
         val message = when (error) {
-            is ApiConfig.Invalid, is IOException -> error.message ?: "操作失败，请重试"
-            else -> "自检失败，请确认 Root 授权后重新检查"
+            is ApiConfig.Invalid, is IOException -> error.message ?: "Operasi gagal, coba lagi"
+            else -> "Pemeriksaan mandiri gagal; pastikan izin Root sudah diberikan lalu periksa ulang"
         }
         mutable.update { it.copy(error = message) }
         notices.send(UiNotice(message))

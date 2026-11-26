@@ -29,9 +29,9 @@ class AboutScreenTest {
     @Test fun mainEntryAndBackPreserveSettingsDraft() {
         compose.setContent { AnsItTheme { AnsItContent(MainState(triggerText = "925", triggerLoading = false)) } }
         compose.onNodeWithTag("open_about").performClick()
-        compose.onNodeWithText("开发者").assertIsDisplayed()
-        compose.onNodeWithContentDescription("AntiOblivionis 的 GitHub 头像").assertIsDisplayed()
-        compose.onNodeWithText("版本 " + BuildConfig.VERSION_NAME).assertIsDisplayed()
+        compose.onNodeWithText("Pengembang").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Avatar GitHub AntiOblivionis").assertIsDisplayed()
+        compose.onNodeWithText("Versi " + BuildConfig.VERSION_NAME).assertIsDisplayed()
         render("about-light")
         compose.onNodeWithTag("about_back").performClick()
         compose.onNodeWithTag("trigger_millis").performScrollTo().assertTextContains("925")
@@ -49,8 +49,8 @@ class AboutScreenTest {
     @Test fun unavailableBrowserIsRecoverable() {
         compose.setContent { AnsItTheme { AboutScreen(onBack = {}, onOpenLink = { throw IllegalStateException("No browser") }) } }
         compose.onNodeWithTag("about_home").performScrollTo().performClick()
-        compose.onNodeWithText("暂时无法打开链接").assertIsDisplayed()
-        compose.onNodeWithText("知道了").performClick()
+        compose.onNodeWithText("Tidak bisa membuka tautan untuk sementara").assertIsDisplayed()
+        compose.onNodeWithText("Mengerti").performClick()
         compose.onNodeWithTag("about_back").assertIsDisplayed()
     }
 
@@ -58,7 +58,7 @@ class AboutScreenTest {
     @Config(qualifiers = "zh-rCN-w320dp-h900dp-night-xhdpi")
     fun narrowDarkLayoutKeepsLinksReachable() {
         compose.setContent { AnsItTheme(dark = true) { AboutScreen(onBack = {}) } }
-        compose.onNodeWithContentDescription("AntiOblivionis 的 GitHub 头像").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Avatar GitHub AntiOblivionis").assertIsDisplayed()
         compose.onNodeWithTag("about_repository").performScrollTo().assertIsDisplayed()
         render("about-dark-320")
     }
